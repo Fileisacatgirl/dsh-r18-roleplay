@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "R18 角色扮演（四层架构）",
+    "description": "按四层架构装配的成人向会话模式：破甲 / 人设 / 记忆 / 技能四层，静态块一次装配、动态块每轮回插基线与记忆注入；长期记忆走游标法（L1 原文 / L2 摘要 / L3 facts+threads），带 r18_memory_query / r18_memory_commit 两个工具与 /r18 命令。",
+    "detail": "docs/DETAIL.md"
+  }
+}

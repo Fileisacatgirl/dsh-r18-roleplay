@@ -1,0 +1,77 @@
+{
+  "name": "dsh-r18-roleplay",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "R18 角色扮演会话模式：按《系统提示词 · 四层架构设计稿》装配破甲 / 人设 / 记忆 / 技能四层，带游标法长期记忆、/r18 命令与会话内状态卡。",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "agent-preset",
+    "roleplay",
+    "persona",
+    "long-term-memory"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "File",
+    "url": "https://github.com/Fileisacatgirl"
+  },
+  "contributors": [
+    {
+      "name": "File (Fileisacatgirl)",
+      "url": "https://github.com/Fileisacatgirl"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fileisacatgirl/dsh-r18-roleplay.git"
+  },
+  "homepage": "https://github.com/Fileisacatgirl/dsh-r18-roleplay#readme",
+  "bugs": {
+    "url": "https://github.com/Fileisacatgirl/dsh-r18-roleplay/issues"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./host": "./lib/host.js",
+    "./layers": "./lib/layers.js",
+    "./memory": "./lib/memory.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "presets",
+    "cordis.patch.yml",
+    "client.js",
+    "locale",
+    "templates",
+    "docs",
+    "test",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "test:soak": "node test/soak.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/r18-roleplay.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

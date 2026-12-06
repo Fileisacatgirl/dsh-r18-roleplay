@@ -1,0 +1,68 @@
+# 「可以干的鱼~❤」—— R18 角色扮演会话模式（GUI 侧）。
+#
+# 这条 preset 做三件事：
+#   1. 用空 prefix 的 dsh-persona 遮蔽部署级人设（这个模式的身份由四层里的人设层给，
+#      不是部署那句 "You are an AI agent…"）；
+#   2. 挂 dsh-r18-roleplay 引擎：静态四层段落 + 每轮动态块 + 两个记忆工具 + /r18 命令；
+#   3. 只给一个 compaction 组（长会话要能压缩）+ 不挂任何本地执行/文件工具。
+#
+# ⚠️ preset 里任何子插件 config 不合法，整条 preset 会被判 broken 然后**静默**从新会话的
+#    模式列表里消失（不报错、不提示）。诊断看 $DSH_HOME/r18/diag.json，broken 必须为 null。
+- insert:
+    - id: preset-r18-roleplay
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: r18-roleplay
+        name: 可以干的鱼~❤
+        description: '#本模式为r18聊天模式,可能带有成人内容,使用时需谨慎'
+        order: 15
+        plugins:
+          # 部署级人设遮蔽：空文本段落会把全局 persona 顶掉，人设改由引擎的人设层负责。
+          # includeRuntimeContext: false —— 这个模式不需要工作目录/沙箱策略这些运行时快照，
+          # 它们会以英文旁白的形式混进对话（必需上下文仍然保留，不由这一行决定）。
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: ''
+              suffix: ''
+              includeRuntimeContext: false
+
+          # 四层引擎。personaMode: file → 人设层从 $DSH_HOME/r18/persona.md 取。
+          - id: r18-engine
+            name: dsh-r18-roleplay
+            config:
+              personaMode: file
+              sessionMode: [r18-roleplay, qq-chat-v2-r18]
+              window: 10
+              batch: 15
+              baseline: true
+              shadowHarnessIdentity: true
+              tools: true
+              commands: true
+
+          # 长会话压缩。它管的是"上下文别爆"，记忆层管的是"事件别丢"，两层粒度不同，不互相替代。
+          # 技能槽：只在本模式可见（技能包在 $DSH_HOME/r18/skills，白名单式挂载）。
+          # 工作会话扫不到它们；本模式也不掺进工作侧技能。
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              includeDefaultRoots: false
+              # $DSH_HOME/r18/skills —— 装配时由 Loader 求值，不写死任何机器路径。
+              # 只依赖 process 全局（与 profile 里已验证的 !!js 用法一致），
+              # 不假设 ctx 上挂了 dshHomePath，兼容性最好。
+              customSkillDirs:
+                - !!js "process.getBuiltinModule('node:path').join((process.env.DSH_HOME || '').trim() || process.getBuiltinModule('node:os').homedir() + '/.dsh', 'r18', 'skills')"
+
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'

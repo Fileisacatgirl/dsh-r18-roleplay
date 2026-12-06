@@ -1,0 +1,17 @@
+# dsh-r18-roleplay —— 全局那一行只干两件事：小卡片的只读路由、装配诊断。
+#
+# 引擎本体**不在这里**：它挂在 presets/r18-roleplay.patch.yml 那条 preset 里（以及 QQ 侧的
+# qq-chat-v2-r18 preset），所以四层提示词与两个记忆工具只在这个模式的会话里存在，
+# 不需要在运行时比对 agentPreset 做门禁。
+#
+# sessionMode 只用于「这个会话算不算本模式」——卡片与诊断用它判断要不要显示/记账。
+# 想让所有会话都带四层（调试用）：把 role 拆出来单独装一份引擎行即可，别改这里。
+- insert:
+    - id: r18-roleplay-host
+      name: dsh-r18-roleplay/host
+      config:
+        enabled: true
+        sessionMode: [r18-roleplay, qq-chat-v2-r18]
+        window: 10
+        batch: 15
+        diag: true

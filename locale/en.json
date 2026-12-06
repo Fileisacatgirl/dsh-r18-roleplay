@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "R18 roleplay (four-layer)",
+    "description": "An adult-oriented session mode assembled as four layers: delivery spec / persona / memory / skills. The static block mounts once per session; a dynamic block re-injects the baseline and the memory snapshot before every current input. Memory uses the cursor method (raw window, block summaries, facts and threads) with r18_memory_query / r18_memory_commit tools and /r18 commands.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Runtime / user data — never commit persona or memory
+r18/
+memory/
+*.local.json
+diag.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build / test output
+dist/
+coverage/
+*.tgz
